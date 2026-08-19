@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Student Score</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('index') }}">Student<span>AI</span></a>
+            <a class="back-link" href="{{ url_for('index') }}">← Home</a>
+        </header>
+
+        <section class="form-wrapper">
+            <div class="form-heading">
+                <div class="badge">PREDICTION ENGINE</div>
+                <h1>Predict Mathematics Score</h1>
+                <p>Fill in the student's information below. All fields are required.</p>
+            </div>
+
+            <form action="{{ url_for('predict_datapoint') }}" method="post" class="prediction-form">
+                <div class="section-title">Student profile</div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Gender</label>
+                        <select name="gender" required>
+                            <option value="" selected disabled>Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Race / Ethnicity</label>
+                        <select name="ethnicity" required>
+                            <option value="" selected disabled>Select group</option>
+                            <option value="group A">Group A</option>
+                            <option value="group B">Group B</option>
+                            <option value="group C">Group C</option>
+                            <option value="group D">Group D</option>
+                            <option value="group E">Group E</option>
+                        </select>
+                    </div>
+
+                    <div class="field field-wide">
+                        <label>Parental level of education</label>
+                        <select name="parental_level_of_education" required>
+                            <option value="" selected disabled>Select education level</option>
+                            <option value="associate's degree">Associate's degree</option>
+                            <option value="bachelor's degree">Bachelor's degree</option>
+                            <option value="high school">High school</option>
+                            <option value="master's degree">Master's degree</option>
+                            <option value="some college">Some college</option>
+                            <option value="some high school">Some high school</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Lunch type</label>
+                        <select name="lunch" required>
+                            <option value="" selected disabled>Select lunch type</option>
+                            <option value="free/reduced">Free / Reduced</option>
+                            <option value="standard">Standard</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Test preparation</label>
+                        <select name="test_preparation_course" required>
+                            <option value="" selected disabled>Select status</option>
+                            <option value="none">None</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="section-title scores-title">Academic scores</div>
+
+                <div class="score-grid">
+                    <div class="score-card">
+                        <label>Reading score</label>
+                        <div class="score-input">
+                            <input type="number" name="reading_score" min="0" max="100"
+                                   placeholder="0 - 100" required>
+                            <span>/ 100</span>
+                        </div>
+                    </div>
+
+                    <div class="score-card">
+                        <label>Writing score</label>
+                        <div class="score-input">
+                            <input type="number" name="writing_score" min="0" max="100"
+                                   placeholder="0 - 100" required>
+                            <span>/ 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="predict-btn" type="submit">
+                    Predict Mathematics Score <span>→</span>
+                </button>
+            </form>
+
+            {% if results is defined %}
+            <div class="result-card">
+                <div class="result-label">PREDICTED MATHEMATICS SCORE</div>
+                <div class="result-score">{{ results }}</div>
+                <div class="result-note">Estimated score out of 100</div>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error-card">
+                <strong>Prediction error</strong>
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

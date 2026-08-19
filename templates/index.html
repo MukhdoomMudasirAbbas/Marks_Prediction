@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="landing">
+        <div class="hero-card">
+            <div class="badge">MACHINE LEARNING PROJECT</div>
+            <h1>Student Performance <span>Predictor</span></h1>
+            <p class="hero-text">
+                Predict a student's mathematics score using demographic information,
+                education background, lunch type, preparation status, reading and writing scores.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature">
+                    <div class="icon">AI</div>
+                    <h3>ML Powered</h3>
+                    <p>Regression model trained on student performance data.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">01</div>
+                    <h3>Simple Inputs</h3>
+                    <p>Enter the student's information and scores.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">02</div>
+                    <h3>Instant Result</h3>
+                    <p>Get the predicted mathematics score immediately.</p>
+                </div>
+            </div>
+
+            <a class="primary-btn" href="{{ url_for('predict_datapoint') }}">
+                Start Prediction <span>→</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>
